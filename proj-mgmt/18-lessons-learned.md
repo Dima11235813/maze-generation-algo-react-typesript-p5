@@ -1,6 +1,6 @@
 # 18 - Lessons Learned
 
-> Status: Live | Last updated: 2026-11-01
+> Status: Live | Last updated: 2026-11-29
 > Append-only log. Each entry: what happened, why, and the rule we now follow. Rules that every
 > session needs are mirrored in `AGENTS.md` section 6; this file keeps the reasoning.
 
@@ -41,6 +41,9 @@ The one-line rules every session needs; the entries below keep the story behind 
 | Process | Split big items into merged slices; checkpoint the memory after each slice | L-52 |
 | Learn | Choose demo seeds from the probe's filter, then let tests prove each try-it; no hedged branches | L-53 |
 | Drive | Build and e2e output go to C: (`MAZE_BUILD_DIR`, `MAZE_E2E_OUT`); a replica REJECTED is inspected first | L-54 |
+| Tools | Exit 0 means measured in this run: no skip-as-pass, no reused server, hooks test what is pushed | L-55 |
+| A11y | A link name that differs from its text is spelled out (`aria-label`, visible words first) | L-56 |
+| Sessions | Commit work in progress before a session ends, even unverified, and write the handoff | L-57 |
 | Owner | Phone-first, small merged slices, protect the 3D views and the walkthrough | L-17 |
 
 ## Process and orchestration
@@ -366,3 +369,29 @@ pass `--base` and `--out`, and stop it after. Also: `git-push-replicas.ps1` twic
 `REJECTED` ("replica has commits the source lacks") for plain fast-forwards; `git push --porcelain
 backup-h` showed the real cause, `[remote rejected] (unpacker error)`, and a rerun pushed. Inspect
 with `git merge-base --is-ancestor` and a direct push before assuming divergence; never force.
+
+**L-55 Our own tools said OK about things they had not measured (rule 13 audit, 2026-11-29).**
+Workspace rule 13 asked whether each scheduled task and gate can print OK without measuring. Five
+of ours could. The `MazeLab-LocalServers` heartbeat exited 0 on every path, so Task Scheduler showed
+success when the server failed to start, and it called a listening port "up". The size gate
+"skipped gracefully" with exit 0 when there was no build. `check:viewports` dropped a mistyped
+`--sizes` value and passed with zero pages. e2e reused any server already on 41922, which could
+serve an old build. The pre-push hook tested the working tree, not the pushed commits: on 11-22 an
+uncommitted test file failed typecheck and blocked the nightly backup of committed work. *Rule:*
+exit 0 means "measured in this run, within limits". A missing input is NOT MEASURED (exit 2); a
+busy machine is a deferral (75) that becomes an outage after three; a gate refuses when what it
+would test is not what it is asked about; and the success line names what it measured (an HTTP
+200, how many chunks or pages). Fixed in `850d97f`.
+
+**L-56 Accessible names built from visually hidden spans are fragile.** "Learn more" plus an
+`sr-only` span " about Breadth-First Search" computed as "Learn moreabout ..." in jsdom (the span's
+leading space was lost), and a browser may blockify the absolutely positioned span and add spaces
+instead. *Rule:* when a link's name differs from its visible text, spell it out with `aria-label`,
+visible words first (WCAG 2.5.3), then the context: "Learn more: The frontier is a ring, for
+Breadth-First Search".
+
+**L-57 Uncommitted work outlived its session by 18 days.** The 2026-11-10 session built most of
+WI-06f f.1 and ended with no commit and no handoff entry. The handoff still said "nothing in
+progress", and with Google Drive off the files existed only on `D:`. *Rule:* before a session ends,
+commit what is on the branch (say "unverified" in the subject if the gate has not run), push the
+replicas, and write the handoff entry, finished or not.
