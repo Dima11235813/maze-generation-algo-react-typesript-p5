@@ -37,9 +37,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Unused code and dependencies (knip, advisory)
+      # Blocking since 2026-11-29 (rule 13): an advisory step showed a green job over a failed check.
+      - name: Unused code and dependencies (knip)
         run: pnpm knip --no-progress
-        continue-on-error: true
 
       - name: Test
         run: pnpm turbo run test

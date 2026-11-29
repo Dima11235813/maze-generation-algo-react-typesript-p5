@@ -28,4 +28,6 @@ commit-msg:
 pre-push:
   commands:
     verify:
-      run: pnpm turbo run typecheck test
+      # Measures exactly the pushed commit, or refuses (scripts/pre-push-verify.sh, rule 13).
+      use_stdin: true
+      run: sh scripts/pre-push-verify.sh

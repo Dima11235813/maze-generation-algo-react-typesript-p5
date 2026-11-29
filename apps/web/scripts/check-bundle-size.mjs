@@ -4,10 +4,16 @@
  * initial route exceeds the gzip budget, or when a named lazy chunk (three.js) outgrows its
  * own budget. Reads Vite's build manifest (`build.manifest: true`).
  *
- * Runs automatically as `postbuild`; skips gracefully when there is no dist/ yet. Reads
- * `MAZE_BUILD_DIR` instead of `dist/` when it is set (as vite.config.ts does).
+ * Runs automatically as `postbuild`. Reads `MAZE_BUILD_DIR` instead of `dist/` when it is set
+ * (as vite.config.ts does).
+ *
+ * Exit codes (workspace rule 13: a pass is a measurement of this build, never a skip):
+ *   0  measured, within budget
+ *   1  measured, over budget
+ *   2  NOT MEASURED: no manifest, or no initial JavaScript in it; or, when run on its own
+ *      (`pnpm size`), STALE: the build is older than the newest source file
  */
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -19,8 +25,38 @@ const manifestPath = join(distDir, '.vite', 'manifest.json');
 const budgetPath = join(appDir, 'size-budget.json');
 
 if (!existsSync(manifestPath)) {
-  console.log(`[size] no ${manifestPath} found; skipping bundle-size check`);
-  process.exit(0);
+  console.error(
+    `[size] NOT MEASURED: no ${manifestPath}. Build first; only a measured build passes.`,
+  );
+  process.exit(2);
+}
+
+const builtAt = statSync(manifestPath).mtimeMs;
+console.log(`[size] build from ${new Date(builtAt).toISOString()} in ${distDir}`);
+// As `postbuild` the build was made a moment ago. Run on its own, an old build would measure
+// code that no longer exists, so it must be at least as new as every source file.
+if (process.env.npm_lifecycle_event !== 'postbuild') {
+  const sources = [join(appDir, 'src'), join(appDir, 'index.html')];
+  for (const pkg of readdirSync(join(appDir, '..', '..', 'packages'))) {
+    sources.push(join(appDir, '..', '..', 'packages', pkg, 'src'));
+  }
+  let newest = 0;
+  let newestFile = '';
+  for (const root of sources.filter((s) => existsSync(s))) {
+    const files = statSync(root).isDirectory()
+      ? readdirSync(root, { recursive: true }).map((f) => join(root, String(f)))
+      : [root];
+    for (const file of files) {
+      const t = statSync(file).mtimeMs;
+      if (t > newest) [newest, newestFile] = [t, file];
+    }
+  }
+  if (newest > builtAt) {
+    console.error(
+      `[size] STALE: ${newestFile} (${new Date(newest).toISOString()}) is newer than the build. Rebuild, then check.`,
+    );
+    process.exit(2);
+  }
 }
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
@@ -94,6 +130,11 @@ for (const [, m] of lazy) {
   });
 }
 
+if (entries.length === 0 || initialJsGzip === 0) {
+  console.error(`[size] NOT MEASURED: ${manifestPath} lists no entry chunk with JavaScript.`);
+  process.exit(2);
+}
+
 rows.sort((a, b) => b.gzipKb - a.gzipKb);
 console.table(rows);
 console.log(
@@ -133,4 +174,6 @@ if (failures.length) {
   console.error('[size] budget exceeded:\n  - ' + failures.join('\n  - '));
   process.exit(1);
 }
-console.log('[size] within budget');
+console.log(
+  `[size] within budget (measured ${String(initialKeys.size)} initial and ${String(lazy.length)} lazy chunks)`,
+);

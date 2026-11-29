@@ -56,7 +56,9 @@ export default defineConfig({
     // reloads pages mid-navigation on a cold cache, which aborts `page.goto`.
     command: `pnpm exec vite build --logLevel warn && pnpm exec vite preview --port ${E2E_PORT} --strictPort --host 127.0.0.1`,
     url: `${baseURL}/`,
-    reuseExistingServer: !isCI,
+    // Never reuse (workspace rule 13): a server left on 41922 serves whatever it was built from,
+    // so reusing it would pass the suite on code this run did not build. A held port fails loudly.
+    reuseExistingServer: false,
     timeout: 180_000,
     stdout: 'ignore',
     stderr: 'pipe',
