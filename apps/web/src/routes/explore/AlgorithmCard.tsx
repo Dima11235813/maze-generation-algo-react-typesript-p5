@@ -1,5 +1,6 @@
 import type { AlgorithmMeta } from '@maze/core';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@maze/ui';
+import { LearnMoreLink } from '../learn/LearnMoreLink';
 import { describeParam } from './describeParam';
 
 const FAMILY_LABEL: Record<AlgorithmMeta['family'], string> = {
@@ -38,9 +39,9 @@ export function AlgorithmCard({ meta }: AlgorithmCardProps) {
           <dd className="font-mono">{meta.complexity.space}</dd>
           <dt className="text-muted">Since</dt>
           <dd className="font-mono">v{meta.since}</dd>
-          <dt className="text-muted">Lesson</dt>
-          <dd className="truncate font-mono" title={meta.docsSlug}>
-            {meta.docsSlug}
+          <dt className="text-muted">Learn</dt>
+          <dd className="min-w-0">
+            <LearnMoreLink meta={meta} variant="bare" />
           </dd>
         </dl>
         {meta.tags.length > 0 ? (

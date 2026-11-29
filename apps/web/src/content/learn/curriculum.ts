@@ -16,6 +16,7 @@ export const CURRICULUM: Curriculum = [
       'Recognise a perfect maze as a spanning tree',
     ],
     prerequisites: [],
+    algorithms: ['braid', 'dead-end-filling'],
     lessons: [
       {
         id: 'm1-maze-is-graph',
@@ -31,6 +32,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'A perfect maze is one piece with no loops: a spanning tree, with exactly one passage fewer than cells.',
         minutes: 10,
+        algorithms: ['braid'],
         load: () => import('./m1/perfectTrees').then((m) => m.lesson),
       },
     ],
@@ -45,6 +47,7 @@ export const CURRICULUM: Curriculum = [
       'Explain why the result is a tree',
     ],
     prerequisites: ['m1'],
+    algorithms: ['recursive-backtracker', 'dfs', 'hunt-and-kill'],
     lessons: [
       {
         id: 'm2-backtracker',
@@ -52,6 +55,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'The recursive backtracker walks into unvisited cells and backs up when stuck; its stack is the path back to the start.',
         minutes: 12,
+        algorithms: ['recursive-backtracker'],
         load: () => import('./m2/backtracker').then((m) => m.lesson),
       },
       {
@@ -60,6 +64,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'Depth-first search always explores the newest cell on its stack, so it follows one corridor to the end before trying a branch.',
         minutes: 10,
+        algorithms: ['dfs'],
         load: () => import('./m2/dfsDives').then((m) => m.lesson),
       },
     ],
@@ -74,6 +79,7 @@ export const CURRICULUM: Curriculum = [
       'Read a distance map',
     ],
     prerequisites: ['m2'],
+    algorithms: ['bfs', 'flood-fill', 'bidirectional-bfs'],
     lessons: [
       {
         id: 'm3-frontier-ring',
@@ -81,6 +87,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'Breadth-first search explores in rings of equal distance, and its queue only ever holds two neighbouring rings.',
         minutes: 10,
+        algorithms: ['bfs'],
         load: () => import('./m3/frontierRing').then((m) => m.lesson),
       },
       {
@@ -89,6 +96,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'Flood fill labels every cell with its distance to the goal; a shortest path is then just a walk downhill.',
         minutes: 10,
+        algorithms: ['flood-fill'],
         load: () => import('./m3/distanceMap').then((m) => m.lesson),
       },
       {
@@ -97,6 +105,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'Both searches side by side on a maze with loops: depth-first often finds a path sooner, breadth-first finds the shortest.',
         minutes: 12,
+        algorithms: ['bfs', 'dfs'],
         load: () => import('./m3/dfsOrBfs').then((m) => m.lesson),
       },
     ],
@@ -110,6 +119,7 @@ export const CURRICULUM: Curriculum = [
       'Describe union-find with path compression',
     ],
     prerequisites: ['m1', 'm3'],
+    algorithms: ['prims', 'kruskals', 'growing-tree', 'ellers'],
     lessons: [
       {
         id: 'm4-prim-grows',
@@ -117,6 +127,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           "Prim's keeps a frontier of cells around one growing tree and adds a random one each round.",
         minutes: 10,
+        algorithms: ['prims'],
         load: () => import('./m4/primGrows').then((m) => m.lesson),
       },
       {
@@ -125,6 +136,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           "Kruskal's starts with every cell on its own and joins pieces wall by wall, asking union-find whether a wall would close a loop.",
         minutes: 12,
+        algorithms: ['kruskals'],
         load: () => import('./m4/kruskalJoins').then((m) => m.lesson),
       },
     ],
@@ -135,6 +147,7 @@ export const CURRICULUM: Curriculum = [
     title: 'Uniform spanning trees: Aldous-Broder & Wilson',
     objectives: ['Define uniformity', 'Explain loop erasure', 'Discuss expected running time'],
     prerequisites: ['m4'],
+    algorithms: ['aldous-broder', 'wilsons', 'origin-shift'],
     lessons: [
       {
         id: 'm5-aldous-broder',
@@ -142,6 +155,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'A plain random walk that carves only into new cells builds a perfectly unbiased maze, slowly.',
         minutes: 10,
+        algorithms: ['aldous-broder'],
         load: () => import('./m5/aldousBroder').then((m) => m.lesson),
       },
       {
@@ -150,6 +164,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           "Loop-erased random walks build the same unbiased mazes faster; dead-end counts over 50 seeds show each generator's bias.",
         minutes: 12,
+        algorithms: ['wilsons'],
         load: () => import('./m5/wilsonErases').then((m) => m.lesson),
       },
     ],
@@ -163,6 +178,7 @@ export const CURRICULUM: Curriculum = [
       'Contrast Dijkstra with BFS when weights differ',
     ],
     prerequisites: ['m3'],
+    algorithms: ['dijkstra'],
     lessons: [],
   },
   {
@@ -175,6 +191,7 @@ export const CURRICULUM: Curriculum = [
       'Explain tie-breaking',
     ],
     prerequisites: ['m6'],
+    algorithms: ['astar', 'greedy-best-first'],
     lessons: [
       {
         id: 'm7-astar-vs-greedy',
@@ -182,6 +199,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'Greedy best-first chases the goal and can keep a long detour; A* adds the cost so far and stays optimal.',
         minutes: 10,
+        algorithms: ['astar', 'greedy-best-first'],
         load: () => import('./m7/astarVsGreedy').then((m) => m.lesson),
       },
       {
@@ -190,6 +208,7 @@ export const CURRICULUM: Curriculum = [
         summary:
           'Looser heuristics expand more cells; a weight above 1 expands fewer but may return a longer path.',
         minutes: 12,
+        algorithms: ['astar'],
         load: () => import('./m7/tuningHeuristic').then((m) => m.lesson),
       },
     ],
@@ -204,6 +223,7 @@ export const CURRICULUM: Curriculum = [
       "Explain Pledge's counter and Tremaux's marks",
     ],
     prerequisites: ['m2'],
+    algorithms: ['wall-follower', 'pledge', 'tremaux', 'random-mouse'],
     lessons: [],
   },
   {
@@ -215,6 +235,7 @@ export const CURRICULUM: Curriculum = [
       'Identify a generator by its texture',
     ],
     prerequisites: ['m5'],
+    algorithms: ['binary-tree', 'sidewinder', 'recursive-division'],
     lessons: [],
   },
   {
@@ -226,6 +247,7 @@ export const CURRICULUM: Curriculum = [
       'Explain why Math.random breaks replay',
     ],
     prerequisites: ['m2'],
+    algorithms: [],
     lessons: [],
   },
   {
@@ -234,6 +256,7 @@ export const CURRICULUM: Curriculum = [
     title: 'Complexity & performance',
     objectives: ['Read big-O from step counts', 'Separate asymptotics from constant factors'],
     prerequisites: ['m3', 'm4'],
+    algorithms: [],
     lessons: [],
   },
   {
@@ -242,6 +265,7 @@ export const CURRICULUM: Curriculum = [
     title: 'Capstone: build your own generator',
     objectives: ['Implement a generator against the MazeGenerator interface'],
     prerequisites: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11'],
+    algorithms: [],
     lessons: [],
   },
 ];

@@ -40,7 +40,9 @@ import { solveStructureFor, structureTitle } from '../../learn/solveStructure';
 import { useSolveStructure } from '../../learn/useSolveStructure';
 import { solveBreakpointCatalogue } from '../../learn/breakpoints';
 import { useBreakpointRun } from '../../learn/useBreakpointRun';
+import { learnMoreSummary } from '../../content/learn/learnLinks';
 import { BreakpointBar } from '../learn/BreakpointBar';
+import { LearnMoreLink } from '../learn/LearnMoreLink';
 import { StructureView } from '../learn/StructureView';
 import { PseudocodePanel } from './PseudocodePanel';
 import { currentParams, useAlgoParams } from '../../maze/useAlgoParams';
@@ -456,6 +458,8 @@ export function WatchPage() {
   const solverName = snap.solverId
     ? (solvers.get(snap.solverId)?.meta.name ?? snap.solverId)
     : null;
+  /** The chosen solver (the picker's), whose lesson "Learn more" opens. */
+  const solverMeta = solvers.get(solverId)?.meta;
   const canvasLabel =
     snap.phase === 'empty'
       ? 'Maze canvas, waiting to generate'
@@ -613,6 +617,15 @@ export function WatchPage() {
             <Section id="watch-legend" title="Legend" defaultOpen={bp !== 'mobile'}>
               <OverlayLegend theme={theme} hideHeading />
             </Section>
+            {solverMeta ? (
+              <Section
+                id="watch-learn"
+                title="Learn more"
+                summary={learnMoreSummary([solverMeta.docsSlug])}
+              >
+                <LearnMoreLink meta={solverMeta} className="text-sm" />
+              </Section>
+            ) : null}
           </>
         }
       />

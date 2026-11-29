@@ -138,6 +138,11 @@ export interface LessonInfo {
   readonly title: string;
   readonly summary: string;
   readonly minutes: number;
+  /**
+   * Registry ids of the algorithms this lesson teaches. "Learn more" links (`docsSlug`) open the
+   * first lesson, in curriculum order, that lists the algorithm.
+   */
+  readonly algorithms?: readonly string[];
   readonly load: () => Promise<LessonContent>;
 }
 
@@ -149,6 +154,11 @@ export interface ModuleInfo {
   readonly objectives: readonly string[];
   /** Module ids to take first. */
   readonly prerequisites: readonly string[];
+  /**
+   * Registry ids of the algorithms this module owns: every algorithm belongs to exactly one
+   * module, which its "Learn more" link opens while no lesson teaches it yet.
+   */
+  readonly algorithms: readonly string[];
   /** Empty while the module is planned. */
   readonly lessons: readonly LessonInfo[];
 }

@@ -11,6 +11,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { useAnnouncer } from '../../app/useAnnouncer';
+import { learnMoreSummary } from '../../content/learn/learnLinks';
 import { useReducedMotion } from '../../app/documentPrefs';
 import { useBreakpoint } from '../../layout/breakpoints';
 import { Section } from '../../layout/Section';
@@ -29,6 +30,7 @@ import { buildCamera, buildRenderOptions, buildTheme } from '../../maze/theme';
 import { usePrefs } from '../../state/prefs';
 import { TimelineBar } from '../play/TimelineBar';
 import { useKeyboardShortcuts } from '../play/useKeyboardShortcuts';
+import { LearnMoreList } from '../learn/LearnMoreLink';
 import { RaceLane } from './RaceLane';
 import { bestColumns, winnerSentence } from './raceView';
 import { AlgorithmParams } from '../params/ParamFields';
@@ -112,6 +114,11 @@ export function RacePage() {
     ],
   );
   const setupKey = `${setup.seed}|${setup.generatorId}|${setup.size}|${setup.agents.join(',')}|${setup.scoring}|${raceParamsKey(setup)}`;
+  /** The racers' solvers, for the "Learn more" links. */
+  const racerMetas = useMemo(
+    () => setup.agents.flatMap((id) => solvers.get(id)?.meta ?? []),
+    [setup.agents],
+  );
 
   const setSearch = useCallback(
     (patch: Partial<RaceSetup>) => {
@@ -386,6 +393,13 @@ export function RacePage() {
                   The ranking appears when every racer has finished. Run to the end to see it now.
                 </p>
               )}
+            </Section>
+            <Section
+              id="race-learn"
+              title="Learn more"
+              summary={learnMoreSummary(racerMetas.map((m) => m.docsSlug))}
+            >
+              <LearnMoreList algorithms={racerMetas} />
             </Section>
           </>
         }
