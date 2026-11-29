@@ -3,9 +3,11 @@
  * progress. Everything here derives from the curriculum data (20-learn-mode.md); modules
  * without lessons show as planned.
  */
-import { Link } from '@tanstack/react-router';
+import { Link, useLocation } from '@tanstack/react-router';
 import { CheckCircle2, Circle, CircleDot } from 'lucide-react';
+import { useEffect } from 'react';
 import { CURRICULUM, moduleTitle } from '../../content/learn/curriculum';
+import { moduleAnchor } from '../../content/learn/learnLinks';
 import type { Curriculum } from '../../content/learn/types';
 import { lessonStatus, useLearnProgress, type LessonStatus } from '../../state/learnProgress';
 
@@ -34,6 +36,12 @@ export function LearnIndex({ curriculum = CURRICULUM }: LearnIndexProps) {
   const lessons = curriculum.flatMap((m) => m.lessons);
   const done = lessons.filter((l) => lessonStatus(progress[l.id]) === 'done').length;
   const firstOpen = lessons.find((l) => lessonStatus(progress[l.id]) !== 'done') ?? lessons[0];
+  // "Learn more" links to a module arrive as `/learn#module-m8`: focus that heading, which also
+  // scrolls it into view and starts keyboard and screen-reader navigation there.
+  const hash = useLocation({ select: (l) => l.hash });
+  useEffect(() => {
+    if (hash) document.getElementById(hash)?.focus();
+  }, [hash]);
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
@@ -68,7 +76,7 @@ export function LearnIndex({ curriculum = CURRICULUM }: LearnIndexProps) {
           {curriculum.map((m) => (
             <li key={m.id}>
               <section
-                aria-labelledby={`module-${m.id}`}
+                aria-labelledby={moduleAnchor(m)}
                 className={
                   m.lessons.length > 0
                     ? 'rounded-lg border border-border bg-panel p-4'
@@ -76,7 +84,11 @@ export function LearnIndex({ curriculum = CURRICULUM }: LearnIndexProps) {
                 }
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 id={`module-${m.id}`} className="text-base font-semibold">
+                  <h2
+                    id={moduleAnchor(m)}
+                    tabIndex={-1}
+                    className="scroll-mt-4 rounded-sm text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
                     {moduleTitle(m)}
                   </h2>
                   {m.lessons.length === 0 ? (

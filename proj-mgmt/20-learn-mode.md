@@ -81,3 +81,22 @@ make Learn usable, c makes it interactive, d-f are mostly content.
 - Layout: the lesson page uses `Workspace` (demo maze as the stage, concept + pseudo-code +
   structure as sections) so phone/tablet/desktop behave like Watch; controls sit in rows
   below the maze, never on it.
+
+## 5. WI-06f slices (2026-11-10)
+
+WI-06f touches five modules and three pages, so it ships in slices (L-52):
+
+| Slice | Scope | Acceptance |
+|-------|-------|------------|
+| **f.1** "Learn more" links | `ModuleInfo.algorithms` (every registered algorithm is owned by exactly one module) and `LessonInfo.algorithms` (what a lesson teaches). `resolveDocsSlug` opens the first lesson, in curriculum order, that teaches the algorithm; otherwise the owning module on the index (`/learn#module-m8`, whose heading takes focus). A "Learn more" section on Watch (the chosen solver) and Race (each racer), a link on every Explore card | Every registered `docsSlug` resolves; each algorithm has one owner; listed ids are registered; a lesson teaches only what its demo runs or its module owns |
+| **f.2** M8 Solving without a map | Wall follower, Pledge and Tremaux on braided mazes (pair demo; the island case where a wall follower circles) | Probe first (L-49, L-53); every try-it proven in a test |
+| **f.3** M9-M11 short lessons | Metrics and bias (generator textures, dead-end ratio), seeds and replay (one character changes the maze; replay is exact), complexity read from step counts | As f.2 |
+| **f.4** M6 Dijkstra & weighted mazes | Terrain costs: Dijkstra's `weights` parameter exists in core, but nothing draws costs yet, so this slice adds cost shading and a weighted demo | As f.2; BFS path differs from Dijkstra's on the demo maze |
+
+M6 comes last because it is the only slice that needs a new piece (drawing cell costs).
+
+Who owns what (f.1): M1 braid, dead-end filling (pruning a tree's leaves leaves the path); M2
+recursive backtracker, DFS, hunt-and-kill; M3 BFS, flood fill, bidirectional BFS; M4 Prim,
+Kruskal, growing tree, Eller's (row sets are disjoint sets); M5 Aldous-Broder, Wilson's, Origin
+Shift (a Markov chain on spanning trees); M6 Dijkstra; M7 A*, greedy best-first; M8 wall follower,
+Pledge, Tremaux, random mouse; M9 binary tree, sidewinder, recursive division (textures and bias).

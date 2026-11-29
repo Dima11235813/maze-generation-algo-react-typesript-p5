@@ -68,4 +68,19 @@ test.describe('learn', () => {
     await expect(page.getByText(/^1 of \d+ lessons done\./)).toBeVisible({ timeout: 30_000 });
     await expect(modules.getByRole('link', { name: /The frontier is a ring.*done/ })).toBeVisible();
   });
+
+  test('"Learn more" on an Explore card opens its planned module, focused and in view', async ({
+    page,
+  }) => {
+    await page.goto('/explore');
+    const card = page.locator('[data-testid="algorithm-card"][data-algorithm-id="wall-follower"]');
+    await card
+      .getByRole('link', { name: 'M8 Solving without a map (planned), for Wall Follower' })
+      .click();
+    await expect(page).toHaveURL(/\/learn#module-m8$/);
+    // jsdom has no layout: only a browser shows that the module heading takes focus and scrolls in.
+    const heading = page.getByRole('heading', { level: 2, name: 'M8 Solving without a map' });
+    await expect(heading).toBeFocused({ timeout: 30_000 });
+    await expect(heading).toBeInViewport();
+  });
 });

@@ -50,6 +50,7 @@ const FAKE: Curriculum = [
     title: 'Fake basics',
     objectives: ['Know the fake thing'],
     prerequisites: [],
+    algorithms: [],
     lessons: [
       { id: 'm1-a', title: 'Lesson A', summary: 'First.', minutes: 5, load: neverLoaded },
       { id: 'm1-b', title: 'Lesson B', summary: 'Second.', minutes: 7, load: neverLoaded },
@@ -61,6 +62,7 @@ const FAKE: Curriculum = [
     title: 'A module added only in this test',
     objectives: ['Show up without any UI change'],
     prerequisites: ['m1'],
+    algorithms: [],
     lessons: [],
   },
 ];
