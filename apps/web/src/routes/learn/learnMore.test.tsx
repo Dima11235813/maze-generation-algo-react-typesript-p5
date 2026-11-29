@@ -40,7 +40,7 @@ describe('"Learn more" links (WI-06f)', () => {
     const { header, body } = await learnSection();
     expect(header).toHaveTextContent('The frontier is a ring');
     const link = within(body).getByRole('link', {
-      name: 'Learn more about Breadth-First Search: The frontier is a ring',
+      name: 'Learn more: The frontier is a ring, for Breadth-First Search',
     });
     expect(link).toHaveAttribute('href', '/learn/m3-frontier-ring');
 

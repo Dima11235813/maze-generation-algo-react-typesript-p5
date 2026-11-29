@@ -31,10 +31,9 @@ describe('Learn more links (docsSlug, WI-06f)', () => {
   });
 
   it('every algorithm belongs to exactly one module', () => {
-    const owners = [...REGISTERED].map((id) => [
-      id,
-      CURRICULUM.filter((m) => m.algorithms.includes(id)).map((m) => m.id),
-    ]);
+    const owners = [...REGISTERED].map(
+      (id) => [id, CURRICULUM.filter((m) => m.algorithms.includes(id)).map((m) => m.id)] as const,
+    );
     expect(owners.filter(([, mods]) => mods.length !== 1)).toEqual([]);
   });
 

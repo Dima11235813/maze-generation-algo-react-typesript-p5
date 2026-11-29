@@ -15,7 +15,7 @@ const LINK =
 
 export interface LearnMoreLinkProps {
   meta: LinkedAlgorithm;
-  /** `labelled` reads "Learn more: <lesson>"; `bare` shows the lesson or module alone. */
+  /** `labelled` shows "Learn more: <lesson>"; `bare` shows the lesson or module alone. */
   variant?: 'labelled' | 'bare';
   className?: string;
 }
@@ -24,18 +24,19 @@ export function LearnMoreLink({ meta, variant = 'labelled', className }: LearnMo
   const target = resolveDocsSlug(meta.docsSlug);
   if (!target) return null;
   const planned = target.module.lessons.length === 0;
+  const lead = variant === 'labelled' ? 'Learn more: ' : '';
+  const title = targetTitle(target);
+  // The name is spelled out rather than assembled from visually hidden spans, whose spacing differs
+  // between engines ("Learn moreabout ..." in jsdom). It starts with the visible text (WCAG 2.5.3),
+  // then says which algorithm the link is for.
+  const name = `${lead}${title}${planned ? ' (planned)' : ''}, for ${meta.name}`;
   const content = (
     <>
       <GraduationCap className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span>
-        {variant === 'labelled' ? (
-          <>
-            Learn more<span className="sr-only"> about {meta.name}</span>:{' '}
-          </>
-        ) : null}
-        {targetTitle(target)}
+        {lead}
+        {title}
         {planned ? <span className="font-normal text-muted"> (planned)</span> : null}
-        {variant === 'bare' ? <span className="sr-only">, for {meta.name}</span> : null}
       </span>
     </>
   );
@@ -43,12 +44,18 @@ export function LearnMoreLink({ meta, variant = 'labelled', className }: LearnMo
     <Link
       to="/learn/$lessonId"
       params={{ lessonId: target.lesson.id }}
+      aria-label={name}
       className={cn(LINK, className)}
     >
       {content}
     </Link>
   ) : (
-    <Link to="/learn" hash={moduleAnchor(target.module)} className={cn(LINK, className)}>
+    <Link
+      to="/learn"
+      hash={moduleAnchor(target.module)}
+      aria-label={name}
+      className={cn(LINK, className)}
+    >
       {content}
     </Link>
   );
