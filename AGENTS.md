@@ -63,7 +63,7 @@ $env:Path = "$(fnm env --json | ConvertFrom-Json | Select-Object -ExpandProperty
 
 ```bash
 pnpm install                                   # also installs git hooks (lefthook)
-pnpm turbo run typecheck                       # TS 7 strict, all packages
+pnpm typecheck                                 # TS 7 strict, all packages, one at a time
 pnpm --filter @maze/<core|player|renderer|web> test
 pnpm lint                                      # 0 problems: every rule is an error (WI-05)
 pnpm --filter @maze/web build                  # includes the bundle-size gate
@@ -74,7 +74,7 @@ pnpm --filter @maze/web check:viewports -- play build   # phone/tablet/desktop/w
 # Off Google Drive (3a): build, size gate, preview and e2e output in the scratchpad on C: (L-54)
 MAZE_BUILD_DIR=<scratch>/web-dist pnpm --filter @maze/web build
 MAZE_BUILD_DIR=<scratch>/web-dist MAZE_E2E_OUT=<scratch>/e2e pnpm --filter @maze/web e2e
-pnpm -r --workspace-concurrency=1 run typecheck  # no turbo cache under D:
+pnpm typecheck; pnpm test                        # root scripts: one package at a time, no turbo cache
 ```
 
 Ports: block **41920-41939** (registered in `D:\GDrive\proj-mgmt\inventory\local-ports.md`):
@@ -84,6 +84,12 @@ The dev server **stays running** on **http://192.168.86.96:41920**
 (owner's call, 2026-10-03): the `MazeLab-LocalServers` scheduled task starts it at logon and
 re-checks every 15 minutes (`scripts/run_local_servers.ps1`; starts what is down, never kills).
 Do not start another dev server; use that one. Logs: `.local/logs/local-servers/`.
+
+Exit codes mean measurements (workspace rule 13, L-55). The task: 0 up (HTTP 200 just now),
+75 deferred (busy `D:` or a fresh boot; three in a row exit 1), 1 down, 2 unknown, one line per
+run in `heartbeat.jsonl`. The size gate and `check:viewports` exit 2 (NOT MEASURED) when they had
+nothing to measure; `pnpm size` on its own exits 2 (STALE) for a build older than the sources.
+e2e never reuses a server already on 41922.
 
 ```bash
 # Abort (removes the task and stops everything on 41920-41939):
@@ -188,6 +194,8 @@ weeks. Rule: [`D:\GDrive\proj-mgmt\docs\what-stays-off-google-drive.md`](file://
 - Commit hook runs `eslint --fix` + `prettier --check` on staged files. If it fails or reports
   "conflict while merging unstaged changes": `pnpm exec prettier --write <staged files>`,
   `git add` them fully, commit again.
+- The pre-push hook measures exactly what you push: HEAD must be the pushed ref and the tree
+  clean, or it refuses (NOT MEASURED). Push `develop` from `develop` after committing.
 - typescript-eslint cannot use TS 7, so the lint toolchain pins TS 6 inside `packages/config`.
   No `baseUrl` in tsconfigs (TS 7).
 - React StrictMode double-mounts in dev: objects disposed in an effect cleanup must be revivable

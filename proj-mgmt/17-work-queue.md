@@ -1,15 +1,16 @@
 # 17 - Work Queue
 
-> Status: Live | Last updated: 2026-11-01 | Owner: Dmitri Larionov
+> Status: Live | Last updated: 2026-11-29 | Owner: Dmitri Larionov
 > The ordered list of what to build next. "Proceed to the next work item" means: take the item
 > marked **NEXT**, follow `AGENTS.md` section 2, and update this file when it is done.
 > Status values: `NEXT`, `TODO`, `BLOCKED (H-x)`, `DONE yyyy-mm-dd (commit)`.
 
-## Where we are (2026-11-01, `develop` at 751e794 and pushed; `main` is promoted by the owner)
+## Where we are (2026-11-29, `develop` at db2a622 and pushed; `main` is promoted by the owner)
 
-Resumed 2026-11-01 after the pause (2026-10-23) and the Google Drive work. WI-06e is done; next
-is WI-06f. Google Drive sync is off for now, so git (F:/H: replicas, GitHub `develop`) is the
-backup; the latest handoff is [handoff.md](./handoff.md).
+WI-06f ships in slices ([20-learn-mode.md](./20-learn-mode.md) section 5): f.1 ("Learn more"
+links) is done, f.2 (M8) is next. Since 2026-11-29 the scheduled task and the gates report only
+what they measured (workspace rule 13, L-55). Google Drive sync is off, so git (F:/H: replicas,
+GitHub `develop`) is the backup; the latest handoff is [handoff.md](./handoff.md).
 
 Shipped: monorepo foundation and legacy parity; 12 generators + braid; 12 solvers; race scheduler
 in core (no UI yet); Watch (pseudo-code, step log, stats); Explore catalogue + Compare; a11y grid
@@ -24,8 +25,8 @@ knip and prettier clean, lazy-loaded pages, the Build editor source finally trac
 Learn opened (WI-06a: curriculum, lesson page, BFS queue view, pilot lesson M3.1); data-structure
 views for every frontier solver, also on Watch (WI-06b); run-until breakpoints, quizzes and
 try-it checks (WI-06c); modules M1-M3 complete with seven lessons (WI-06d); M4, M5 and M7
-(WI-06e): thirteen lessons in all.
-Gate: core 306, player 26, renderer 39, web 297 tests; lint 0 problems; e2e 30/30; initial JS
+(WI-06e): thirteen lessons in all; "Learn more" links from Watch, Race and Explore (WI-06f f.1).
+Gate: core 306, player 26, renderer 39, web 332 tests; lint 0 problems; e2e 31/31; initial JS
 158/250 kB gzip.
 
 ## Queue
@@ -363,6 +364,18 @@ Slices (each merged and phone-checked on its own):
 
 M6, M8-M11 short lessons with demos; "Learn more" links from Watch, Race and Explore via
 `docsSlug`; a test that every `docsSlug` resolves.
+
+Sliced (L-52; [20-learn-mode.md](./20-learn-mode.md) section 5):
+
+- **f.1 "Learn more" links - DONE 2026-11-29 (db2a622).** Modules own algorithms and lessons list
+  what they teach; `resolveDocsSlug` opens the first lesson that teaches an algorithm, else its
+  module on `/learn` (heading focused). A section on Watch and Race, a link on every Explore card.
+  Tests: all 26 `docsSlug`s resolve, one owner each, a lesson teaches only what its demo runs or
+  its module owns; e2e checks the module jump in a real browser. Built 2026-11-10, left
+  uncommitted (L-57), finished 2026-11-29.
+- f.2 M8 Solving without a map - **next**.
+- f.3 M9-M11 short lessons.
+- f.4 M6 Dijkstra & weighted mazes (needs cost shading).
 
 ### WI-07 Backend, accounts, cloud saves (roadmap Phase 4) - BLOCKED (H-5, H-6, H-7, H-8)
 

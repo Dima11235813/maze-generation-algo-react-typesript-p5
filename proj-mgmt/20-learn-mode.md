@@ -1,6 +1,6 @@
 # 20 - Learn Mode MVP: delivery plan
 
-> Status: In progress (WI-06a-e done; WI-06f next) | Last updated: 2026-11-01 | Owner: Dmitri Larionov
+> Status: In progress (WI-06a-e done; WI-06f f.1 done, f.2 next) | Last updated: 2026-11-29 | Owner: Dmitri Larionov
 > Queue items: WI-06a..WI-06f in [17-work-queue.md](./17-work-queue.md)
 > Design source: [13-education-and-playground.md](./13-education-and-playground.md) sections 4,
 > 7, 11, 12 and 14 (Phase 5 MVP scope). This note slices that scope into merged, phone-checked
@@ -88,7 +88,7 @@ WI-06f touches five modules and three pages, so it ships in slices (L-52):
 
 | Slice | Scope | Acceptance |
 |-------|-------|------------|
-| **f.1** "Learn more" links | `ModuleInfo.algorithms` (every registered algorithm is owned by exactly one module) and `LessonInfo.algorithms` (what a lesson teaches). `resolveDocsSlug` opens the first lesson, in curriculum order, that teaches the algorithm; otherwise the owning module on the index (`/learn#module-m8`, whose heading takes focus). A "Learn more" section on Watch (the chosen solver) and Race (each racer), a link on every Explore card | Every registered `docsSlug` resolves; each algorithm has one owner; listed ids are registered; a lesson teaches only what its demo runs or its module owns |
+| **f.1** "Learn more" links (done 2026-11-29, db2a622) | `ModuleInfo.algorithms` (every registered algorithm is owned by exactly one module) and `LessonInfo.algorithms` (what a lesson teaches). `resolveDocsSlug` opens the first lesson, in curriculum order, that teaches the algorithm; otherwise the owning module on the index (`/learn#module-m8`, whose heading takes focus). A "Learn more" section on Watch (the chosen solver) and Race (each racer), a link on every Explore card | Every registered `docsSlug` resolves; each algorithm has one owner; listed ids are registered; a lesson teaches only what its demo runs or its module owns |
 | **f.2** M8 Solving without a map | Wall follower, Pledge and Tremaux on braided mazes (pair demo; the island case where a wall follower circles) | Probe first (L-49, L-53); every try-it proven in a test |
 | **f.3** M9-M11 short lessons | Metrics and bias (generator textures, dead-end ratio), seeds and replay (one character changes the maze; replay is exact), complexity read from step counts | As f.2 |
 | **f.4** M6 Dijkstra & weighted mazes | Terrain costs: Dijkstra's `weights` parameter exists in core, but nothing draws costs yet, so this slice adds cost shading and a weighted demo | As f.2; BFS path differs from Dijkstra's on the demo maze |

@@ -1,6 +1,6 @@
 # 16 - Human Actions (things only the owner can do)
 
-> Status: Live checklist | Last updated: 2026-09-27
+> Status: Live checklist | Last updated: 2026-11-29
 > Everything else in the roadmap is being executed by agents on feature branches merged into
 > `develop` (then fast-forwarded to `main`). The items below need credentials, console access
 > or a decision that is yours. Tick them off here; each unblocks the phases named.
@@ -36,6 +36,8 @@
 |---|--------|-----|
 | H-13 | Allow phones on the LAN to reach the dev server: in an admin PowerShell `New-NetFirewallRule -DisplayName "Maze Lab dev (41920)" -Direction Inbound -Protocol TCP -LocalPort 41920 -Action Allow -Profile Private` (port moved from 5180 on 2026-10-03; an old 5180 rule, if you added one, can go) | The fnm Node binary has no inbound rule on the Private profile |
 | H-14 | Reclaim disk: the merged agent worktrees under `.claude/worktrees/` each hold a full `node_modules`. When happy, run `git worktree remove --force <path>` for each (`git worktree list`) and delete the `worktree-agent-*` branches | Agents never delete files on Drive; this is the owner's call |
+| H-15 | **Re-enable the Maze Lab server task**: `Enable-ScheduledTask -TaskName MazeLab-LocalServers`. Disabled since the 2026-10-23 pack window; the agent's attempt on 2026-11-29 was refused by its permission classifier | Nothing restarts the 41920 server after a reboot until then (it was started by hand on 2026-11-29). The task now reports measured state: exit 0 up, 75 deferred, 1 down, 2 unknown |
+| H-16 | **Log `gh` in** on this machine (`gh auth login`), or decide agents should not read CI | Agents cannot see whether CI on `develop` is green, so reports say "CI not checked" (rule 13) |
 
 ## Nice to have
 

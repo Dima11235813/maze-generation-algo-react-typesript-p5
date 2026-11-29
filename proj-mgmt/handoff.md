@@ -4,6 +4,43 @@
 > Written at the end of each piece of work, because session transcripts are not saved on this
 > machine (workspace finding S-04, 2026-11-01). Read this, then `17-work-queue.md` (`NEXT`).
 
+## 2026-11-29
+
+**Done**
+
+- Comms: replied to both open `needs: action` messages (`2026-11-29-01` rule-13 audit,
+  `2026-11-29-02` MazeLab task).
+- Rule 13 (a status must not say OK about a measurement it did not take): five tools fixed,
+  merged as `850d97f` (L-55). They are the `MazeLab-LocalServers` heartbeat and its off switch, the
+  pre-push hook, the size gate, `check:viewports`, e2e server reuse and the CI knip step.
+  Vitest, lint, knip, coverage and the commit hooks already complied. Root `pnpm typecheck` and
+  `pnpm test` no longer use turbo.
+- WI-06f slice f.1 ("Learn more" links) finished and merged as `db2a622`. The 2026-11-10 session
+  had left it uncommitted with no handoff (L-57); it was committed first thing as `0605001`. Fixes:
+  a test typecheck error, and link names spelled out (L-56). An e2e test now covers the module jump.
+- Gate on `db2a622`'s tree: typecheck 5/5 packages; core 306, player 26, renderer 39, web 332;
+  lint, knip and prettier clean; initial JS 158.0/250 kB gzip (7 initial, 56 lazy chunks).
+  e2e: run 1 had 2 axe tests time out in `page.goto` on a cold server (29 passed, 106 s); the
+  rerun passed 31/31 (54 s). Viewports: watch, race, explore and `learn#module-m8` all ok at 4 sizes.
+- Replicas: F: and H: both present and pushed today (F: was absent on 11-25).
+
+**In progress:** nothing uncommitted. The branch `chore/docs-wi06f-f1` holds this entry and the docs.
+
+**State to know**
+
+- The 41920 dev server runs: started by hand at 03:40 (pid 30764), and it answers on 127.0.0.1
+  and 192.168.86.96 from this machine. The `MazeLab-LocalServers` task is still **Disabled**:
+  `Enable-ScheduledTask` was refused by the permission classifier, so it is H-15 for the owner.
+  Nothing restarts the server after a reboot until then.
+- `gh` is not logged in, so CI results on GitHub cannot be read (H-16). Reports say "CI not
+  checked".
+- The preflight read OK on every row today (1 real-time AV engine, 1 watcher).
+- Interaction screenshot script: `apps/web/.local/shot-learn-more.tmp.mjs` (ignored, kept).
+
+**Exact next step:** on "proceed", take WI-06f slice f.2, M8 "Solving without a map" (wall
+follower, Pledge, Tremaux on braided mazes; the island case). Probe the demo first (L-49, L-53),
+prove every try-it in a test, and run the gate off Drive (L-54).
+
 ## 2026-11-01
 
 **Done**
