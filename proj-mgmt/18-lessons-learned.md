@@ -1,6 +1,6 @@
 # 18 - Lessons Learned
 
-> Status: Live | Last updated: 2026-11-29
+> Status: Live | Last updated: 2026-12-06
 > Append-only log. Each entry: what happened, why, and the rule we now follow. Rules that every
 > session needs are mirrored in `AGENTS.md` section 6; this file keeps the reasoning.
 
@@ -44,6 +44,7 @@ The one-line rules every session needs; the entries below keep the story behind 
 | Tools | Exit 0 means measured in this run: no skip-as-pass, no reused server, hooks test what is pushed | L-55 |
 | A11y | A link name that differs from its text is spelled out (`aria-label`, visible words first) | L-56 |
 | Sessions | Commit work in progress before a session ends, even unverified, and write the handoff | L-57 |
+| Forensics | Claude Code removes stale agent worktrees itself; answer "what happened" from evidence | L-58 |
 | Owner | Phone-first, small merged slices, protect the 3D views and the walkthrough | L-17 |
 
 ## Process and orchestration
@@ -395,3 +396,17 @@ WI-06f f.1 and ended with no commit and no handoff entry. The handoff still said
 progress", and with Google Drive off the files existed only on `D:`. *Rule:* before a session ends,
 commit what is on the branch (say "unverified" in the subject if the gate has not run), push the
 replicas, and write the handoff entry, finished or not.
+
+**L-58 Claude Code removed six agent worktrees by itself, and nothing recorded it.** On 2026-11-29
+at 03:51 the six `.claude/worktrees/agent-*` folders (made 2026-09-27) vanished during a work session,
+and the workspace's deletion canary counted 1,847 files gone. Nobody had run a command: Claude Code's
+own retention sweep (the `cleanupPeriodDays` housekeeping, default 30 days) runs once per process and
+removes agent worktrees older than the cutoff whose `git status` is clean and whose HEAD is already on
+a remote. It logs only to Anthropic's telemetry. Nothing unique was lost: all twelve branches were
+merged, and the 2026-10-31 backup's 1,842 tracked files matched the branch tips (the other 160 were
+ignored build output). The session could not remember that night, because its local transcript ends
+on 2026-10-13. *Rule:* answer "what happened" from evidence and say what stays unknown. The sources
+are the installed build (`~/.local/share/claude/versions/`, read the code), the commits'
+`Claude-Session` trailers (which session worked when), `~/.claude/file-history/<session>` timestamps
+and the backups. Agent worktrees inside the repo disappear on their own once merged and a month old,
+so never keep anything there that is not committed and pushed.
