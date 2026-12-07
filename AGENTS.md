@@ -138,7 +138,8 @@ weeks. Rule: [`D:\GDrive\proj-mgmt\docs\what-stays-off-google-drive.md`](file://
 - **No agent worktrees inside `D:\GDrive`.** Never start a subagent with `isolation: worktree`
   in this repo and never `git worktree add` under it; subagents work in the main checkout on their
   own branch, committing after every fix. If isolation is ever needed, the worktree goes on `C:` or
-  `F:\ai\`. The six old worktrees in `.claude/worktrees/` (2026-09/10) are the owner's to remove.
+  `F:\ai\`. The six old ones in `.claude/worktrees/` were removed on 2026-11-29 by Claude Code's
+  own retention sweep; nothing unique was in them (L-58).
 - **No `node_modules`, build output, caches or virtual environments** (`dist`, `build`, `.turbo`,
   `.cache`, `coverage`, `test-results`, `.venv`, `__pycache__`) created inside `D:\GDrive`. The
   existing `pnpm` install is a known breach until the workspace decides the method

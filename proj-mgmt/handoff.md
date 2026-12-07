@@ -4,6 +4,31 @@
 > Written at the end of each piece of work, because session transcripts are not saved on this
 > machine (workspace finding S-04, 2026-11-01). Read this, then `17-work-queue.md` (`NEXT`).
 
+## 2026-12-06
+
+**Done**
+
+- 2026-11-30, comms (measure only, nothing changed): answered the workspace's question about the six
+  agent worktrees that left `.claude/worktrees` on 2026-11-29 at 03:51 (`2026-11-30-02`). Claude
+  Code's own retention sweep removed them inside this project's session; nothing unique was in them
+  (L-58). The workspace accepted it on 2026-12-01 and moved the census baseline (`2026-12-01-01`).
+- 2026-12-06, measured: the `MazeLab-LocalServers` task is Ready again (the owner re-enabled it, H-15
+  done). Last result 0, heartbeat `up` every 15 minutes, 41920 answers 200.
+- Docs: H-14 and H-15 updated, the AGENTS.md worktree line corrected, L-58 added.
+
+**In progress:** nothing uncommitted.
+
+**State to know**
+
+- `main` is still `db40287`; promoting `develop` is the owner's.
+- `gh` is still not logged in (H-16): reports say "CI not checked".
+- Comms: nothing owed. `2026-11-22-01` (rule 13) was answered by `2026-11-29-01`, whose `re:` names
+  it; the workspace's 12-01 note was unsure of that.
+- H-14's branch half (12 merged branches) and the `F:`/`H:` worktree copies are optional and the
+  owner's.
+
+**Exact next step:** unchanged. On "proceed", take WI-06f slice f.2, M8 "Solving without a map".
+
 ## 2026-11-29
 
 **Done**
